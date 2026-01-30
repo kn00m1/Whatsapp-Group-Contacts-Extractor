@@ -1,0 +1,50 @@
+{
+    "manifest_version": 3,
+    "name": "WA Contact Extractor",
+    "short_name": "WA Extractor",
+    "version": "1.0.0",
+    "description": "Extract group contacts from WhatsApp Web to CSV with phone, name & more.",
+    "author": "Akshay Rawat",
+    "icons": {
+        "16": "src/assets/icon16.png",
+        "48": "src/assets/icon48.png",
+        "128": "src/assets/icon128.png"
+    },
+    "permissions": [
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "https://web.whatsapp.com/*"
+    ],
+    "action": {
+        "default_popup": "src/popup/popup.html",
+        "default_icon": {
+            "16": "src/assets/icon16.png",
+            "48": "src/assets/icon48.png",
+            "128": "src/assets/icon128.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://web.whatsapp.com/*"
+            ],
+            "js": [
+                "src/utils/dom_selectors.js",
+                "src/utils/country_helper.js",
+                "src/content/content.js"
+            ]
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "src/injected/wpp_probe.js"
+            ],
+            "matches": [
+                "https://web.whatsapp.com/*"
+            ]
+        }
+    ]
+}
